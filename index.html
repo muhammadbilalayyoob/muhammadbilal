@@ -1,0 +1,3294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Bilal — Senior Cloud Infrastructure & DevOps Engineer</title>
+  <meta name="description"
+    content="Senior Cloud Infrastructure & DevOps Engineer with 8+ years building cloud infrastructure on AWS, Kubernetes, and Terraform. GitOps, CI/CD, and platform reliability specialist." />
+  <meta name="author" content="Muhammad Bilal" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Muhammad Bilal — Senior Cloud Infrastructure & DevOps Engineer" />
+  <meta property="og:description"
+    content="Cloud infrastructure, Kubernetes, Terraform, GitOps. 8+ years of DevOps experience." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0f0d'/%3E%3Ctext x='50' y='65' font-family='monospace' font-size='48' font-weight='700' fill='%2334d399' text-anchor='middle'%3EMB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ============ Reset & Base ============ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-0: #0a0f0d;
+      --bg-1: #0e1513;
+      --bg-2: #131c19;
+      --bg-3: #1a2622;
+      --border: #1f2c27;
+      --border-strong: #2a3a34;
+      --text: #e6efe9;
+      --text-soft: #a8b8b1;
+      --text-muted: #6b7a73;
+      --accent: #34d399;
+      /* mint green */
+      --accent-2: #10b981;
+      --accent-glow: rgba(52, 211, 153, 0.15);
+      --danger: #f87171;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.45);
+      --max: 1180px;
+      --transition: 250ms cubic-bezier(.4, .2, .2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-0);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Background grid + glow */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(52, 211, 153, 0.08) 0, transparent 35%),
+        radial-gradient(circle at 85% 60%, rgba(16, 185, 129, 0.06) 0, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: auto, auto, 56px 56px, 56px 56px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover {
+      color: var(--accent-2);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    /* ============ Navigation ============ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 15, 13, 0.75);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .nav.scrolled {
+      border-color: var(--border);
+      background: rgba(10, 15, 13, 0.88);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-soft);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--bg-2);
+    }
+
+    .nav-links a.cta {
+      color: var(--bg-0);
+      background: var(--accent);
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    .nav-links a.cta:hover {
+      background: var(--accent-2);
+      color: var(--bg-0);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--bg-1);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 24px;
+        gap: 4px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height var(--transition), padding var(--transition);
+      }
+
+      .nav-links.open {
+        max-height: 500px;
+        padding: 14px 24px;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        display: block;
+      }
+
+      .nav-links a.cta {
+        margin-left: 0;
+        margin-top: 6px;
+        text-align: center;
+      }
+    }
+
+    /* ============ Section base ============ */
+    section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 72px 0;
+      }
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: var(--text-soft);
+      max-width: 620px;
+      margin-bottom: 56px;
+    }
+
+    /* ============ Hero ============ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 88px;
+      padding-bottom: 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+    }
+
+    .hero-greeting {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 64px);
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 .accent {
+      color: var(--accent);
+    }
+
+    .hero h2 {
+      font-size: clamp(20px, 3vw, 28px);
+      color: var(--text-soft);
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero p.tagline {
+      color: var(--text-soft);
+      font-size: 17px;
+      max-width: 560px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-meta svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-0);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-2);
+      color: var(--bg-0);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px var(--accent-glow);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    .social-link {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      transition: all var(--transition);
+    }
+
+    .social-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .social-link svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Hero terminal */
+    .terminal-wrap {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .terminal {
+      width: 100%;
+      max-width: 460px;
+      background: #0b1310;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .terminal::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      pointer-events: none;
+      box-shadow: 0 0 60px rgba(52, 211, 153, 0.08) inset;
+    }
+
+    .terminal-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #0e1916;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-r {
+      background: #ff5f57;
+    }
+
+    .dot-y {
+      background: #febc2e;
+    }
+
+    .dot-g {
+      background: #28c840;
+    }
+
+    .terminal-title {
+      margin-left: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .terminal-body {
+      padding: 22px 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-soft);
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .tk-key {
+      color: #c084fc;
+    }
+
+    /* purple keyword  */
+    .tk-prop {
+      color: #93c5fd;
+    }
+
+    /* blue property   */
+    .tk-str {
+      color: var(--accent);
+    }
+
+    .tk-num {
+      color: #fbbf24;
+    }
+
+    .tk-bool {
+      color: #f97316;
+    }
+
+    @media (max-width: 900px) {
+      .terminal {
+        max-width: 100%;
+      }
+
+      .terminal-body {
+        font-size: 12px;
+        padding: 18px 16px;
+      }
+    }
+
+    /* ============ About ============ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+    }
+
+    .about-text p {
+      color: var(--text-soft);
+      margin-bottom: 18px;
+      font-size: 16px;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .about-text em {
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    .def-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 500px) {
+      .def-list {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .def-list li {
+      color: var(--text-soft);
+      font-size: 14px;
+      padding: 16px;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+
+    .def-list li:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .def-list li strong {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    /* Value delivered cards */
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .value-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .value-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .value-icon {
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-glow);
+      border-radius: 12px;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .value-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .value-card h3 {
+      font-size: 19px;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .value-card p {
+      color: var(--text-soft);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .value-metric {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent-glow);
+      border: 1px solid var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: all var(--transition);
+    }
+
+    .stat-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .stat-num {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      color: var(--text-soft);
+      font-size: 14px;
+    }
+
+    /* ============ Skills ============ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: all var(--transition);
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .skill-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .skill-icon {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-glow);
+      border-radius: 10px;
+      color: var(--accent);
+    }
+
+    .skill-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .skill-card h3 {
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 5px 10px;
+      background: var(--bg-2);
+      color: var(--text-soft);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+
+    .chip:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ============ Experience timeline ============ */
+    .timeline-wrapper {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 0;
+      background: var(--bg-0);
+      position: relative;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      max-height: 650px;
+      overflow-y: auto;
+      padding-right: 16px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 3%, black 97%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 3%, black 97%, transparent 100%);
+    }
+
+    .timeline::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .timeline::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .timeline::-webkit-scrollbar-thumb {
+      background-color: var(--border-strong);
+      border-radius: 10px;
+    }
+
+    .timeline:hover::-webkit-scrollbar-thumb {
+      background-color: var(--accent);
+    }
+
+    .timeline-inner {
+      position: relative;
+    }
+
+    .exp-item {
+      position: relative;
+      padding-bottom: 36px;
+    }
+
+    .exp-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .exp-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: -22px;
+      top: 14px;
+      bottom: -14px;
+      width: 1px;
+      background: var(--border-strong);
+      z-index: 0;
+    }
+
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 8px;
+      width: 13px;
+      height: 13px;
+      background: var(--bg-0);
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.1);
+      z-index: 1;
+    }
+
+    .exp-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      transition: all var(--transition);
+    }
+
+    .exp-card:hover {
+      border-color: var(--accent);
+    }
+
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .exp-role {
+      font-size: 18px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .exp-company {
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 12px;
+      display: block;
+      font-size: 15px;
+    }
+
+    .exp-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      background: var(--bg-2);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .exp-desc {
+      color: var(--text-soft);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .exp-bullets li {
+      color: var(--text-soft);
+      font-size: 14px;
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .exp-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+    }
+
+    .exp-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    /* ============ Projects ============ */
+    .projects-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(280px, 380px);
+      gap: 22px;
+      overflow-x: auto;
+      padding-bottom: 24px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+      -webkit-mask-image: linear-gradient(to right, black 95%, transparent 100%);
+      mask-image: linear-gradient(to right, black 95%, transparent 100%);
+    }
+
+    .projects-grid::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .projects-grid::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .projects-grid::-webkit-scrollbar-thumb {
+      background-color: var(--border-strong);
+      border-radius: 10px;
+    }
+
+    .projects-grid:hover::-webkit-scrollbar-thumb {
+      background-color: var(--accent);
+    }
+
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 13px;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 16px;
+      margin-bottom: 24px;
+      padding: 6px 16px;
+      background: rgba(52, 211, 153, 0.1);
+      border-radius: 20px;
+      border: 1px solid rgba(52, 211, 153, 0.2);
+    }
+
+    .scroll-hint svg {
+      width: 16px;
+      height: 16px;
+      animation: bounceRight 2s infinite;
+    }
+
+    @keyframes bounceRight {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      50% {
+        transform: translateX(4px);
+      }
+    }
+
+    .project-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .project-icon {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-glow);
+      border-radius: 10px;
+      color: var(--accent);
+    }
+
+    .project-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .project-card h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .project-card p {
+      color: var(--text-soft);
+      font-size: 14px;
+      flex-grow: 1;
+      margin-bottom: 18px;
+    }
+
+    /* ============ Education / Certifications ============ */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 32px;
+    }
+
+    @media (max-width: 900px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .info-card h3 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-card h3 svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+    }
+
+    .edu-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .edu-item:first-child {
+      padding-top: 0;
+    }
+
+    .edu-degree {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .edu-school {
+      color: var(--text-soft);
+      font-size: 14px;
+    }
+
+    .edu-date {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 4px;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-soft);
+      font-size: 14px;
+      padding: 10px 12px;
+      background: var(--bg-2);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+
+    .cert-item:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .cert-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .cert-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      background-color: var(--accent);
+      -webkit-mask-image: var(--bg-icon);
+      -webkit-mask-size: contain;
+      -webkit-mask-position: center;
+      -webkit-mask-repeat: no-repeat;
+      mask-image: var(--bg-icon);
+      mask-size: contain;
+      mask-position: center;
+      mask-repeat: no-repeat;
+      transition: all var(--transition);
+    }
+
+    .cert-item:hover .cert-icon {
+      background-color: transparent;
+      background-image: var(--bg-icon);
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: scale(1.1);
+    }
+
+    /* ============ Contact ============ */
+    .contact-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-wrap .section-label {
+      justify-content: center;
+    }
+
+    .contact-wrap .section-label::before {
+      display: none;
+    }
+
+    .contact-title {
+      font-size: clamp(32px, 5vw, 48px);
+      margin-bottom: 16px;
+    }
+
+    .contact-text {
+      color: var(--text-soft);
+      font-size: 17px;
+      max-width: 560px;
+      margin: 0 auto 36px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 500px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============ Dot Navigation ============ */
+    .dot-nav {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .dot-nav a {
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .dot-nav a::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg-1);
+      color: var(--text);
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      opacity: 0;
+      visibility: hidden;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .dot-nav a:hover,
+    .dot-nav a.active {
+      background: var(--accent);
+      transform: scale(1.3);
+    }
+
+    .dot-nav a:hover::after {
+      opacity: 1;
+      visibility: visible;
+      right: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .dot-nav {
+        display: none;
+      }
+    }
+
+    .contact-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .contact-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .contact-card svg {
+      width: 24px;
+      height: 24px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .contact-card .label {
+      color: var(--text-muted);
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-card .value {
+      color: var(--text);
+      font-size: 15px;
+      word-break: break-word;
+    }
+
+    /* ============ Footer ============ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    footer .mono {
+      color: var(--accent);
+    }
+
+    /* ============ Animations ============ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============ Toptal badge ============ */
+    .toptal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(35, 64, 235, 0.12), rgba(52, 211, 153, 0.10));
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 22px rgba(52, 211, 153, 0.10);
+      transition: all var(--transition);
+    }
+
+    .toptal-badge:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(52, 211, 153, 0.18);
+    }
+
+    .toptal-badge .toptal-mark {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      border-radius: 4px;
+      background: #2340eb;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .toptal-badge .pct {
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+
+    .toptal-badge .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+      animation: pulseDot 2.2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+      }
+
+      70% {
+        box-shadow: 0 0 0 10px rgba(52, 211, 153, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+      }
+    }
+
+    /* Toptal stat-card accent override */
+    .stat-card.toptal-stat {
+      background:
+        linear-gradient(135deg, rgba(35, 64, 235, 0.08), rgba(52, 211, 153, 0.06)),
+        var(--bg-1);
+      border-color: rgba(52, 211, 153, 0.30);
+    }
+
+    .stat-card.toptal-stat .stat-num {
+      color: var(--accent);
+    }
+
+    /* ============ Architectures section ============ */
+    .arch-intro {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .arch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .arch-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .arch-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .arch-diagram {
+      background:
+        radial-gradient(circle at 50% 30%, rgba(52, 211, 153, 0.08) 0, transparent 60%),
+        var(--bg-2);
+      border-bottom: 1px solid var(--border);
+      padding: 18px;
+    }
+
+    .arch-diagram svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .arch-body {
+      padding: 22px 24px 24px;
+    }
+
+    .arch-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .arch-body h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .arch-body p {
+      color: var(--text-soft);
+      font-size: 14.5px;
+      margin-bottom: 14px;
+    }
+
+    .arch-body .chips {
+      margin-top: 4px;
+    }
+
+    /* Reusable SVG tokens used inside diagrams */
+    .d-box {
+      fill: var(--bg-3);
+      stroke: var(--border-strong);
+      stroke-width: 1.2;
+    }
+
+    .d-text {
+      fill: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .d-text-soft {
+      fill: var(--text-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+    }
+
+    .d-text-title {
+      fill: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .d-line {
+      stroke: var(--border-strong);
+      stroke-width: 1.2;
+      fill: none;
+    }
+
+    .d-line-accent {
+      stroke: var(--accent);
+      stroke-width: 1.2;
+      fill: none;
+      stroke-dasharray: 4 3;
+    }
+
+    .d-line-flow {
+      stroke: var(--accent);
+      stroke-width: 1.4;
+      fill: none;
+    }
+
+    /* ============ Architecture polish pass ============ */
+    /* Semantic layer tokens — colors map to the legend */
+    .l-compute  { fill: rgba(52, 211, 153, 0.12); stroke: #34d399; stroke-width: 1.2; }
+    .l-data     { fill: rgba(245, 158, 11, 0.12); stroke: #f59e0b; stroke-width: 1.2; }
+    .l-network  { fill: rgba(106, 130, 255, 0.14); stroke: #6a82ff; stroke-width: 1.2; }
+    .l-observe  { fill: rgba(167, 139, 250, 0.14); stroke: #a78bfa; stroke-width: 1.2; }
+    .l-security { fill: rgba(248, 113, 113, 0.12); stroke: #f87171; stroke-width: 1.2; }
+    .l-cicd     { fill: rgba(34, 211, 238, 0.12); stroke: #22d3ee; stroke-width: 1.2; }
+    .l-cluster  { fill: rgba(255, 255, 255, 0.012); stroke: var(--border-strong); stroke-width: 1.2; stroke-dasharray: 4 3; }
+
+    /* Legend strip above the grid */
+    .arch-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    .arch-legend .li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .arch-legend .sw {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid currentColor;
+    }
+    .lg-compute  { color: #34d399; }
+    .lg-compute  .sw { background: rgba(52, 211, 153, 0.18); }
+    .lg-data     { color: #f59e0b; }
+    .lg-data     .sw { background: rgba(245, 158, 11, 0.18); }
+    .lg-network  { color: #6a82ff; }
+    .lg-network  .sw { background: rgba(106, 130, 255, 0.22); }
+    .lg-observe  { color: #a78bfa; }
+    .lg-observe  .sw { background: rgba(167, 139, 250, 0.22); }
+    .lg-security { color: #f87171; }
+    .lg-security .sw { background: rgba(248, 113, 113, 0.18); }
+    .lg-cicd     { color: #22d3ee; }
+    .lg-cicd     .sw { background: rgba(34, 211, 238, 0.18); }
+
+    /* Metrics strip per card */
+    .arch-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-top: 1px solid var(--border);
+      margin-top: 18px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .arch-metric {
+      background: var(--bg-2);
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .arch-metric .v {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .arch-metric .k {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Slightly larger title font for diagrams now that icons share space */
+    .d-text-name { fill: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; }
+
+    /* Inline monogram badges — replace external SVG icons. Zero network deps. */
+    .d-mark {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      text-anchor: middle;
+    }
+    .mb-compute  { fill: rgba(52, 211, 153, 0.28); }
+    .mb-data     { fill: rgba(245, 158, 11, 0.28); }
+    .mb-network  { fill: rgba(106, 130, 255, 0.32); }
+    .mb-observe  { fill: rgba(167, 139, 250, 0.32); }
+    .mb-security { fill: rgba(248, 113, 113, 0.28); }
+    .mb-cicd     { fill: rgba(34, 211, 238, 0.28); }
+    .mb-neutral  { fill: rgba(168, 184, 177, 0.22); }
+    .mf-compute  { fill: #34d399; }
+    .mf-data     { fill: #f59e0b; }
+    .mf-network  { fill: #6a82ff; }
+    .mf-observe  { fill: #a78bfa; }
+    .mf-security { fill: #f87171; }
+    .mf-cicd     { fill: #22d3ee; }
+    .mf-neutral  { fill: #d6e0db; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ DOT NAV ============ -->
+  <div class="dot-nav">
+    <a href="#home" data-tooltip="Home" class="active"></a>
+    <a href="#about" data-tooltip="About"></a>
+    <a href="#value" data-tooltip="Value"></a>
+    <a href="#skills" data-tooltip="Skills"></a>
+    <a href="#experience" data-tooltip="Experience"></a>
+    <a href="#projects" data-tooltip="Projects"></a>
+    <a href="#education" data-tooltip="Education"></a>
+    <a href="#architectures" data-tooltip="Architectures"></a>
+    <a href="#contact" data-tooltip="Contact"></a>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">mb<span>.</span>devops</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#architectures">Architectures</a></li>
+        <li><a href="#contact" class="cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="hero-greeting">$ whoami</div>
+          <h1>Hi, I'm <span class="accent">Muhammad Bilal</span></h1>
+          <h2>Senior Cloud Infrastructure & DevOps Engineer</h2>
+          <!-- ========================================== -->
+          <!-- INSERT YOUR TOPTAL BADGE CODE HERE         -->
+          <!-- You can replace the custom badge below     -->
+          <!-- ========================================== -->
+
+          <div id=r>
+            <style>
+              @import"https://use.typekit.net/kmj5qkr.css";
+
+              :root {
+                --h: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%)
+              }
+
+              .h {
+                display: inline-block;
+                background: #25a9ef;
+                padding: 6px;
+                clip-path: var(--h)
+              }
+
+              .a {
+                width: 200px;
+                padding: 24px 0 40px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                color: #204ecf;
+                text-align: center;
+                background: radial-gradient(circle at 20% -10%, #00c3ff -80%, #fff 30%), radial-gradient(circle at -20% 20%, #00c3ff -80%, #fff 30%), radial-gradient(circle at 70% 100%, #00c3ff -80%, #fff 30%), radial-gradient(circle at 120% 80%, #00c3ff -80%, #fff 30%);
+                background-blend-mode: multiply;
+                clip-path: var(--h);
+                box-shadow: 0 28px 50px rgba(6, 30, 96, .35)
+              }
+
+              #r {
+                font-family: proxima-nova, Arial, sans-serif
+              }
+
+              .b {
+                margin: 0;
+                font-size: 19px;
+                font-weight: 700;
+                line-height: 1
+              }
+
+              .c {
+                width: 120px;
+                height: 1px;
+                background: #25a9ef
+              }
+
+              .d {
+                font-size: 16px;
+                margin-bottom: -6px
+              }
+
+              .f {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 4px 20px;
+                border-radius: 6px;
+                background: #296bff;
+                color: #fff;
+                font-size: 16px;
+                font-weight: 500;
+                text-decoration-thickness: .5px;
+                text-underline-offset: 2px
+              }
+            </style>
+            <div class=h>
+              <div class=a><svg width=64 viewBox="0 0 60 17" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="m20.85 6.38 6.06-.89 2.72-5.49 2.71 5.49 6.06.89-4.39 4.28 1.04 6.03-5.42-2.85-5.43 2.85 1.04-6.03zm33.06 7.17 1.85-.27.82-1.67.83 1.67 1.84.27-1.33 1.31.31 1.83-1.65-.87-1.66.87.32-1.83zm-3.38-3.01-3.61-.52-1.61-3.26-1.62 3.26-3.6.52 2.6 2.55-.61 3.59 3.23-1.69 3.21 1.69-.61-3.59zm-45.19 3.01-1.85-.27-.82-1.67-.83 1.67-1.84.27 1.33 1.31-.31 1.83 1.65-.87 1.65.87-.31-1.83zm3.38-3.01 3.61-.52 1.61-3.26 1.61 3.26 3.61.52-2.6 2.55.61 3.59-3.23-1.69-3.22 1.69.62-3.59z"
+                    fill="#00c3ff" />
+                </svg>
+                <h3 class=b>TOP 3% TALENT</h3>
+                <div class=c></div><span class=d>Vetted by</span><svg style="width:100px;" viewBox="0 0 108 30"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M8.11 0L14.82 6.7C14.87 6.75 14.91 6.8 14.97 6.85L20.82 12.7L11.31 22.16L15.66 26.52L12.75 29.41L6.09 22.75C6.01 22.68 5.93 22.6 5.85 22.52L0 16.68L9.48 7.25L5.16 2.94L8.11 0ZM12.36 10.5C12.27 10.48 12.18 10.48 12.1 10.5C12.01 10.53 11.94 10.57 11.78 10.72L6.37 16.11C6.21 16.27 6.17 16.34 6.15 16.42C6.12 16.51 6.12 16.6 6.15 16.68C6.17 16.77 6.22 16.85 6.37 17L8.09 18.72C8.24 18.87 8.31 18.91 8.4 18.94C8.49 18.96 8.57 18.96 8.66 18.94C8.75 18.91 8.82 18.87 8.97 18.72L14.38 13.33C14.54 13.18 14.58 13.1 14.61 13.02C14.63 12.93 14.63 12.85 14.61 12.76C14.59 12.67 14.54 12.6 14.39 12.45L12.67 10.73C12.52 10.57 12.44 10.53 12.36 10.5Z"
+                    fill="#204ecf" />
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M62.65 7.76C64.76 7.76 66.56 8.58 67.99 10.16C69.45 11.69 70.18 13.8 70.17 16.42C70.17 18.98 69.42 21.22 67.93 22.8C66.46 24.37 64.59 25.17 62.35 25.17C60.42 25.16 58.67 24.47 57.51 23.28L57.35 23.11L57.34 29.86L53.52 29.85V29.57L53.56 7.96L57.36 7.96L57.35 10.6C58.6 9.19 60.61 7.76 62.65 7.76ZM87.1 7.82C89.28 7.82 90.78 8.31 91.94 9.26C93.05 10.18 93.64 11.82 93.69 13.55L93.69 13.81L93.67 24.95H89.8L89.8 24.49C89.8 24.01 89.8 23.52 89.8 23.02C88.68 24.57 87.12 25.32 85.04 25.32C83.39 25.32 81.99 24.82 80.97 23.9C79.94 22.95 79.39 21.66 79.39 20.16C79.41 17.33 81.41 15.37 84.91 14.76L85.18 14.71L89.82 13.98V13.61C89.82 12.83 89.59 11.89 89.13 11.5C88.66 11.1 88.09 10.77 87.1 10.77C84.37 10.77 83.81 12.78 83.78 13.79L83.78 13.88L80.36 13.92C80.36 12.43 81.05 10.5 82.44 9.29C83.56 8.32 85.19 7.87 86.77 7.82L87.07 7.82H87.1ZM72.12 3.46L75.93 3.46L75.92 8.02L79.45 8.02L79.45 11.2L75.91 11.19L75.9 19.73C75.9 20.67 76.09 21.29 76.5 21.58C76.93 21.88 77.8 21.6 77.8 21.6L78.14 24.92C78.14 24.92 76.94 25.23 76.18 25.23C75.19 25.23 74.34 24.98 73.69 24.48C72.63 23.68 72.09 22.28 72.09 20.31L72.11 11.19L68.92 8L72.12 8.01L72.12 3.46ZM49.66 10.26C50.76 11.39 52.07 13.4 52.06 16.52C52.05 19.63 50.74 21.63 49.65 22.76C48.15 24.3 46.11 25.18 44.06 25.18C43.98 25.18 43.9 25.18 43.81 25.17C41.62 25.16 39.68 24.38 38.06 22.84C36.43 21.29 35.6 19.16 35.6 16.48C35.6 13.8 36.44 11.66 38.07 10.12C39.69 8.59 41.62 7.82 43.82 7.82C45.99 7.75 48.11 8.65 49.66 10.26ZM40.85 3.22V6.99L33.49 7L33.51 24.97L29.54 24.96V24.62L29.57 6.99H22.06L22.07 3.22H40.85ZM95.53 3.47L98.95 3.48V3.57L98.92 24.95L95.5 24.94V24.84L95.53 3.47ZM89.82 17.05L86.01 17.69C84.15 18.01 83.29 18.73 83.28 19.99C83.27 21.14 84.09 21.91 85.37 21.98L85.53 21.98H85.55C87.99 21.98 89.72 20.08 89.81 17.31L89.82 17.09V17.05ZM43.8 11.21C42.52 11.21 41.41 11.7 40.51 12.68C39.63 13.64 39.18 14.92 39.18 16.49C39.18 18.07 39.63 19.35 40.51 20.31C41.4 21.29 42.51 21.78 43.79 21.79C45.09 21.79 46.21 21.3 47.1 20.32C48 19.34 48.45 18.06 48.46 16.51C48.47 14.95 48.01 13.67 47.11 12.69C46.21 11.71 45.1 11.21 43.8 11.21ZM61.74 11.33H61.72C60.44 11.33 59.38 11.79 58.48 12.76C57.58 13.7 57.13 14.92 57.12 16.39C57.12 17.88 57.57 19.22 58.47 20.2C59.39 21.14 60.45 21.61 61.72 21.61C63.01 21.61 64.1 21.13 64.97 20.2C65.88 19.23 66.32 17.9 66.33 16.41C66.33 14.93 65.87 13.71 64.99 12.78C64.12 11.82 63.03 11.33 61.74 11.33Z"
+                    fill="#262d3d" />
+                </svg><a target="_blank" class=f
+                  href=https://www.toptal.com/developers/resume/muhammad-bilal9#zVOlxp>Hire me</a>
+              </div>
+            </div>
+          </div>
+          <a href="https://www.toptal.com/developers/resume/muhammad-bilal9#zVOlxp" target="_blank" rel="noopener"
+            class="toptal-badge" aria-label="Top 3% Toptal Talent">
+            <span class="toptal-mark">T</span>
+            <span class="pulse" aria-hidden="true"></span>
+            <span>Top&nbsp;<span class="pct">3%</span>&nbsp;Toptal Talent</span>
+          </a>
+          <p class="tagline">
+            8+ years building and operating cloud infrastructure on AWS and Kubernetes —
+            backed by a software-engineering background and now part of the
+            <strong>top 3% of engineers on Toptal</strong>. That dev experience is my biggest
+            edge: I read code, review PRs, and design platforms that fit how teams actually
+            build, instead of forcing them around the infra. I help enterprises and startups
+            <strong>ship faster with GitOps</strong>, <strong>cut cloud costs</strong>, and
+            run reliable systems across <strong>cloud, hybrid, or bare-metal</strong>.
+          </p>
+          <div class="hero-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Lahore, Pakistan
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              Available for new opportunities
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Vetted via Toptal screening
+            </span>
+          </div>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">
+              Get in touch
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <!-- ========================================== -->
+            <!-- INSERT YOUR TOPTAL REFERRAL LINK IN href   -->
+            <!-- ========================================== -->
+            <a href="https://www.toptal.com/developers/resume/muhammad-bilal9#zVOlxp" target="_blank" rel="noopener"
+              class="btn btn-ghost" style="border-color: #3863d9; color: #3863d9;">Hire me on Toptal</a>
+            <a href="#projects" class="btn btn-ghost">View work</a>
+          </div>
+          <div class="socials">
+            <a class="social-link" href="https://github.com/muhammadbilalayyoob" target="_blank" rel="noopener"
+              aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.18-1.18 3.18-1.18.63 1.6.23 2.78.11 3.07.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.08.79 2.18v3.23c0 .31.21.68.8.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z" />
+              </svg>
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/bilal-ayyoob" target="_blank" rel="noopener"
+              aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.21 0 22.22 0h.01z" />
+              </svg>
+            </a>
+            <a class="social-link" href="mailto:mbilalayyoob@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="terminal-wrap">
+          <div class="terminal">
+            <div class="terminal-head">
+              <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+              <span class="terminal-title">~/about.hcl</span>
+            </div>
+            <pre class="terminal-body"><span class="tk-key">resource</span> <span class="tk-str">"engineer"</span> <span class="tk-str">"muhammad_bilal"</span> {
+  <span class="tk-prop">role</span>      = <span class="tk-str">"Senior Cloud Infrastructure & DevOps Engineer"</span>
+  <span class="tk-prop">experience</span> = <span class="tk-num">8</span>
+  <span class="tk-prop">location</span>  = <span class="tk-str">"Lahore, PK"</span>
+
+  <span class="tk-prop">stack</span> = [
+    <span class="tk-str">"aws"</span>, <span class="tk-str">"kubernetes"</span>, <span class="tk-str">"terraform"</span>,
+    <span class="tk-str">"argocd"</span>, <span class="tk-str">"helm"</span>, <span class="tk-str">"datadog"</span>,
+  ]
+
+  <span class="tk-prop">delivers</span> = {
+    <span class="tk-prop">ship_faster</span>   = <span class="tk-bool">true</span>
+    <span class="tk-prop">cost_optimize</span> = <span class="tk-bool">true</span>
+    <span class="tk-prop">reliability</span>   = <span class="tk-str">"99.9%"</span>
+  }
+
+  <span class="tk-prop">network</span>   = <span class="tk-str">"toptal_top_3_percent"</span>
+  <span class="tk-prop">status</span>    = <span class="tk-str">"open_to_work"</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">01. About</div>
+        <h2 class="section-title">A bit about me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm a Senior Cloud Infrastructure & DevOps Engineer based in Lahore, with a Computer Science degree
+            from <strong>UET Lahore</strong> and 8+ years building production systems. Before
+            DevOps, I spent years as a full-stack developer — Python, Go, TypeScript. That
+            engineering background is the single biggest reason teams I work with see
+            results quickly: I read code, review PRs, and design platforms that fit how
+            engineers actually build, instead of forcing them around the infra.
+          </p>
+          <p>
+            I've delivered this kind of platform work for both VC-backed startups and
+            enterprise teams across fintech, blockchain, ad-tech, and marketplaces.
+            Whether you're on AWS, a private cloud, or running services on bare-metal —
+            the patterns travel. My day-to-day work comes down to four pillars, all
+            aimed at the same outcome — <em>ship faster, spend less, sleep better</em>.
+          </p>
+          <ul class="def-list">
+            <li><strong>Infrastructure as Code</strong><span>Terraform, Pulumi</span></li>
+            <li><strong>GitOps</strong><span>ArgoCD, FluxCD</span></li>
+            <li><strong>Container orchestration</strong><span>Kubernetes, Helm</span></li>
+            <li><strong>Observability &amp; security</strong><span>Datadog, Prometheus, GuardDuty, Trivy</span></li>
+          </ul>
+        </div>
+        <div class="stats-grid reveal">
+          <div class="stat-card toptal-stat" style="grid-column: 1 / -1;">
+            <div class="stat-num">Top 3%</div>
+            <div class="stat-label">Toptal Talent Network — passed Toptal's screening for the global top 3% of engineers
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">8+</div>
+            <div class="stat-label">Years in DevOps &amp; cloud</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Production projects shipped</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Clouds (AWS · GCP · Azure)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">99.9%</div>
+            <div class="stat-label">Production uptime target</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VALUE DELIVERED ============ -->
+  <section id="value">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">02. What you get</div>
+        <h2 class="section-title">Value I deliver</h2>
+        <p class="section-sub">
+          The reason teams hire me isn't the tools — it's the outcomes those tools enable.
+          Three things I optimize for in every engagement, on cloud, hybrid, or bare-metal.
+        </p>
+      </div>
+      <div class="value-grid">
+
+        <div class="value-card reveal">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </div>
+          <h3>Ship faster</h3>
+          <p>
+            GitOps pipelines (ArgoCD / Flux) and reusable Helm + Terraform modules
+            turn what used to be a manual, hours-long release into a 5-minute PR merge.
+            Engineers self-serve environments; rollback is a one-line revert.
+          </p>
+          <span class="value-metric">~40–60% faster deploys</span>
+        </div>
+
+        <div class="value-card reveal">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </div>
+          <h3>Cut cloud spend</h3>
+          <p>
+            Right-sizing EC2 / EKS workloads, S3 lifecycle policies, spot &amp; reserved
+            capacity, idle resource cleanup, and cost allocation tagging — all driven
+            from Terraform so the savings stick.
+          </p>
+          <span class="value-metric">~25–40% lower monthly bill</span>
+        </div>
+
+        <div class="value-card reveal">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+          </div>
+          <h3>Stay reliable</h3>
+          <p>
+            Multi-AZ HA, Pod Disruption Budgets, autoscaling, continuous security
+            scanning (GuardDuty, Inspector, Trivy), and Datadog / Prometheus
+            observability — so issues surface before customers tweet about them.
+          </p>
+          <span class="value-metric">99.9%+ uptime target</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">03. Toolbox</div>
+        <h2 class="section-title">Skills & technologies</h2>
+        <p class="section-sub">
+          A snapshot of what I reach for day-to-day. Heavier on cloud and platform tooling
+          (where I spend most of my time) with enough application-side depth to speak the
+          same language as the teams I support.
+        </p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+              </svg>
+            </div>
+            <h3>Cloud platforms</h3>
+          </div>
+          <div class="chips">
+            <span class="chip">AWS</span><span class="chip">EKS</span><span class="chip">EC2</span>
+            <span class="chip">ECS / Fargate</span><span class="chip">RDS</span><span class="chip">MSK</span>
+            <span class="chip">ElastiCache</span><span class="chip">Route53</span><span class="chip">IAM</span>
+            <span class="chip">S3</span><span class="chip">API Gateway</span><span class="chip">WAF</span>
+            <span class="chip">GCP / GKE</span><span class="chip">Azure / AKS</span><span
+              class="chip">DigitalOcean</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3>Infrastructure as Code</h3>
+          </div>
+          <div class="chips">
+            <span class="chip">Terraform</span><span class="chip">Terraform Cloud</span>
+            <span class="chip">Pulumi</span><span class="chip">CloudFormation</span>
+            <span class="chip">HCL</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                <path d="M2 12h20" />
+              </svg>
+            </div>
+            <h3>Containers & orchestration</h3>
+          </div>
+          <div class="chips">
+            <span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Helm</span>
+            <span class="chip">Kustomize</span><span class="chip">EKS</span><span class="chip">GKE</span>
+            <span class="chip">AKS</span><span class="chip">Nomad</span><span class="chip">Consul</span>
+            <span class="chip">Packer</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            </div>
+            <h3>CI/CD & GitOps</h3>
+          </div>
+          <div class="chips">
+            <span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span>
+            <span class="chip">CodeBuild / CodePipeline</span><span class="chip">ArgoCD</span>
+            <span class="chip">FluxCD</span><span class="chip">Jenkins</span><span class="chip">Cloud Build</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            <h3>Observability, security &amp; compliance</h3>
+          </div>
+          <div class="chips">
+            <span class="chip">Datadog</span><span class="chip">Prometheus</span><span class="chip">Grafana</span>
+            <span class="chip">Alertmanager</span><span class="chip">FluentD</span>
+            <span class="chip">GuardDuty</span><span class="chip">Inspector</span>
+            <span class="chip">Trivy</span><span class="chip">OAuth2 Proxy</span>
+            <span class="chip">SonarQube</span><span class="chip">Drata</span>
+            <span class="chip">HIPAA</span><span class="chip">ISO 27001</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h3>Reliability &amp; scaling</h3>
+          </div>
+          <div class="chips">
+            <span class="chip">Multi-AZ HA</span><span class="chip">HPA / VPA</span>
+            <span class="chip">Pod Disruption Budgets</span><span class="chip">Auto-scaling Groups</span>
+            <span class="chip">Karpenter</span><span class="chip">Load Balancers</span>
+            <span class="chip">Disaster Recovery</span><span class="chip">SLI / SLO</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-head">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12h4l3-9 5 18 3-9h5" />
+              </svg>
+            </div>
+            <h3>MLOps &amp; AI Infrastructure</h3>
+          </div>
+          <div class="chips">
+            <span class="chip">Kubeflow</span><span class="chip">MLflow</span>
+            <span class="chip">Ray</span><span class="chip">Model Serving</span>
+            <span class="chip">GPU Provisioning</span><span class="chip">vLLM</span>
+            <span class="chip">Hugging Face</span><span class="chip">Vector DBs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">04. Journey</div>
+        <h2 class="section-title">Professional experience</h2>
+        <p class="section-sub">
+          From support engineer to senior platform owner — here's where I've spent the
+          last few years and what I've shipped.
+        </p>
+      </div>
+
+      <div class="timeline-wrapper">
+        <div class="timeline">
+          <div class="timeline-inner">
+
+            <div class="exp-item reveal">
+              <div class="exp-card">
+                <div class="exp-head">
+                  <div>
+                    <div class="exp-role">Senior Cloud Infrastructure & DevOps Engineer</div>
+                    <span class="exp-company">CredibleX</span>
+                  </div>
+                  <span class="exp-date">Oct 2024 — Present</span>
+                </div>
+                <p class="exp-desc">
+                  <strong>Situation:</strong> The fintech platform faced slow manual deployment cycles, unoptimized
+                  cloud infrastructure spend, and the need for a hardened security posture to support rapid active
+                  growth.
+                </p>
+                <ul class="exp-bullets">
+                  <li><strong>Task:</strong> Take end-to-end ownership of the AWS + EKS platform to modernize release
+                    cycles, optimize cloud costs, and elevate production reliability without any downtime.</li>
+                  <li><strong>Action:</strong> Introduced ArgoCD GitOps with a generic Helm chart template, spearheaded
+                    Terraform adoption to import and manage all UAT/PROD resources, rolled out Pod Security Contexts and
+                    Pod Disruption Budgets, and integrated a robust observability and security baseline (Datadog,
+                    GuardDuty, Inspector, SonarQube).</li>
+                  <li><strong>Result:</strong> Achieved a <strong>95% faster delivery</strong> (reducing deploys from
+                    hours to a 5-minute PR merge), delivered a <strong>30% cost reduction</strong> through
+                    Terraform-driven right-sizing and lifecycle policies, and ensured <strong>99.99% Uptime</strong>
+                    during zero-downtime migrations.</li>
+                </ul>
+                <div class="exp-tech">
+                  <span class="chip">AWS EKS</span><span class="chip">Terraform</span><span class="chip">ArgoCD</span>
+                  <span class="chip">Helm</span><span class="chip">GitHub Actions</span><span
+                    class="chip">Datadog</span>
+                  <span class="chip">SonarQube</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="exp-item reveal">
+              <div class="exp-card">
+                <div class="exp-head">
+                  <div>
+                    <div class="exp-role">Cloud Infrastructure & DevOps Engineer</div>
+                    <span class="exp-company">InvoZone</span>
+                  </div>
+                  <span class="exp-date">Aug 2022 — Oct 2024</span>
+                </div>
+                <p class="exp-desc">
+                  <strong>Situation:</strong> Multiple enterprise-grade teams (Go, Rust, NestJS, blockchain) were
+                  limited by inefficient infrastructure and disparate deployment processes.
+                </p>
+                <ul class="exp-bullets">
+                  <li><strong>Task:</strong> Standardize and accelerate CI/CD workflows and provision reliable
+                    infrastructure environments across marketplace, microservices, and blockchain platforms.</li>
+                  <li><strong>Action:</strong> Reverse-engineered and transitioned legacy cloud environments to
+                    Nomad+Consul and AWS EKS. Built GitLab and GitHub Actions pipelines using FluxCD GitOps, provisioned
+                    Well-Architected AWS infrastructure (EKS, MSK, ElastiCache, MongoDB Atlas) using Terraform, and
+                    deployed Substrate-based nodes on ASGs.</li>
+                  <li><strong>Result:</strong> Delivered <strong>45% faster deploys</strong> for new environments,
+                    realized a <strong>25% cost reduction</strong> via resource optimization, and boosted system
+                    reliability reaching <strong>99.9% Uptime</strong> for blockchain nodes.</li>
+                </ul>
+                <div class="exp-tech">
+                  <span class="chip">Terraform</span><span class="chip">Packer</span><span class="chip">Nomad</span>
+                  <span class="chip">EKS</span><span class="chip">FluxCD</span><span class="chip">Kustomize</span>
+                  <span class="chip">GitLab CI</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="exp-item reveal">
+              <div class="exp-card">
+                <div class="exp-head">
+                  <div>
+                    <div class="exp-role">Cloud Infrastructure & DevOps Engineer</div>
+                    <span class="exp-company">ActiveBAS</span>
+                  </div>
+                  <span class="exp-date">Aug 2020 — Oct 2022</span>
+                </div>
+                <p class="exp-desc">
+                  <strong>Situation:</strong> The platform required modernized containerization and scalable
+                  infrastructure across front-end, back-end, and extensive data collection pipelines.
+                </p>
+                <ul class="exp-bullets">
+                  <li><strong>Task:</strong> Own the cloud platform transformation to improve deployment efficiency,
+                    enable autoscaling, and secure data collection workflows.</li>
+                  <li><strong>Action:</strong> Dockerized Laravel, Python, and MySQL workloads. Provisioned and managed
+                    GKE, AWS Fargate, and ECS deployments via Pulumi. Implemented Kubernetes autoscaling (HPA + Node
+                    autoscaling), end-to-end CI/CD using GitHub Actions, and K8s cronjobs for multi-source API
+                    aggregation.</li>
+                  <li><strong>Result:</strong> Achieved <strong>40% faster deploys</strong> through automated end-to-end
+                    CI/CD pipelines, secured a <strong>30% cost reduction</strong> by optimizing container deployment
+                    footprints, and maintained <strong>99.9% Uptime</strong> through enhanced Kubernetes autoscaling.
+                  </li>
+                </ul>
+                <div class="exp-tech">
+                  <span class="chip">Kubernetes</span><span class="chip">Docker</span><span class="chip">Pulumi</span>
+                  <span class="chip">GKE</span><span class="chip">AWS Fargate</span><span class="chip">GitHub
+                    Actions</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="exp-item reveal">
+              <div class="exp-card">
+                <div class="exp-head">
+                  <div>
+                    <div class="exp-role">Cloud Infrastructure & DevOps Engineer (Freelance)</div>
+                    <span class="exp-company">Independent</span>
+                  </div>
+                  <span class="exp-date">Oct 2018 — Aug 2020</span>
+                </div>
+                <p class="exp-desc">
+                  <strong>Situation:</strong> International clients needed modernized full-stack web applications and
+                  reliable continuous deployment workflows across various cloud providers (AWS, Azure, GCP).
+                </p>
+                <ul class="exp-bullets">
+                  <li><strong>Task:</strong> Containerize legacy web applications and establish automated CI/CD
+                    pipelines to streamline cross-cloud deployments.</li>
+                  <li><strong>Action:</strong> Containerized applications using Docker and designed comprehensive
+                    automated workflows via GitHub Actions and Cloud Build. Provisioned and managed environments on
+                    Azure (AKS, ACI) and AWS to meet specific client needs.</li>
+                  <li><strong>Result:</strong> Enabled <strong>35% faster deploys</strong> across client projects,
+                    achieved significant <strong>cost reduction</strong> by right-sizing cloud resource usage, and
+                    improved application reliability targeting <strong>99.9% Uptime</strong>.</li>
+                </ul>
+                <div class="exp-tech">
+                  <span class="chip">Docker</span><span class="chip">GitHub Actions</span>
+                  <span class="chip">Cloud Build</span><span class="chip">AKS</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="exp-item reveal">
+              <div class="exp-card">
+                <div class="exp-head">
+                  <div>
+                    <div class="exp-role">Software Developer</div>
+                    <span class="exp-company">KCCL</span>
+                  </div>
+                  <span class="exp-date">Jan 2018 — Oct 2018</span>
+                </div>
+                <p class="exp-desc">
+                  Contributed to internal SAAS / CMMS projects with PHP, jQuery, and React.js over
+                  XMPP (BOSH/Comet). Built a real-time pub/sub local services platform.
+                </p>
+              </div>
+            </div>
+
+            <div class="exp-item reveal">
+              <div class="exp-card">
+                <div class="exp-head">
+                  <div>
+                    <div class="exp-role">Software Engineer</div>
+                    <span class="exp-company">Skratch Digital</span>
+                  </div>
+                  <span class="exp-date">May 2017 — Jan 2018</span>
+                </div>
+                <p class="exp-desc">
+                  Front-end chat client over XMPP using Strophe.js. Explored WordPress, Joomla,
+                  and Magento ecosystems.
+                </p>
+              </div>
+            </div>
+
+            <div class="exp-item reveal">
+              <div class="exp-card">
+                <div class="exp-head">
+                  <div>
+                    <div class="exp-role">Support Engineer</div>
+                    <span class="exp-company">Nexus Solutions</span>
+                  </div>
+                  <span class="exp-date">Oct 2016 — May 2017</span>
+                </div>
+                <p class="exp-desc">
+                  First role — learned software engineering fundamentals while contributing to
+                  internal SAAS projects (PHP + Ajax, Bootstrap).
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">05. Selected work</div>
+        <h2 class="section-title">Featured projects</h2>
+        <p class="section-sub">
+          A curated cut of the cloud-platform work I've shipped. The full list (frontend
+          apps and earlier work) lives in my resume — happy to walk through any of these.
+        </p>
+        <div class="scroll-hint">
+          <span>Scroll for more projects</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+
+        <div class="project-card reveal">
+          <div class="project-head">
+            <div class="project-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+          </div>
+          <h3>CredibleX Platform</h3>
+          <p>Fintech platform — full AWS / EKS ownership, Terraform-from-scratch IaC, ArgoCD GitOps, GuardDuty/Inspector
+            hardening, and Datadog observability.</p>
+          <div class="chips">
+            <span class="chip">AWS EKS</span><span class="chip">Terraform</span><span class="chip">ArgoCD</span>
+            <span class="chip">Helm</span><span class="chip">Datadog</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-head">
+            <div class="project-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                <path d="M3 12a9 3 0 0 0 18 0" />
+              </svg>
+            </div>
+          </div>
+          <h3>StorageChain</h3>
+          <p>NestJS microservices platform on EKS with MSK event streaming, MongoDB Atlas, Flux GitOps, and a Prometheus
+            + Grafana + FluentD observability stack.</p>
+          <div class="chips">
+            <span class="chip">EKS</span><span class="chip">MSK</span><span class="chip">MongoDB</span>
+            <span class="chip">FluxCD</span><span class="chip">Prometheus</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-head">
+            <div class="project-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+            </div>
+          </div>
+          <h3>Prodata OpenRTB</h3>
+          <p>High-throughput Go &amp; Rust microservices for real-time bidding — deployed to Nomad/Consul on
+            Packer-built AMIs, auto-scaling EC2 behind Nginx.</p>
+          <div class="chips">
+            <span class="chip">Go</span><span class="chip">Rust</span><span class="chip">Nomad</span>
+            <span class="chip">Packer</span><span class="chip">Terraform</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-head">
+            <div class="project-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </div>
+          </div>
+          <h3>On Chain Index</h3>
+          <p>Node.js/Express indexing service on EKS with ElastiCache and MongoDB Atlas. Helm-packaged, GitHub Actions
+            CI/CD, Terraform-provisioned infra.</p>
+          <div class="chips">
+            <span class="chip">Node.js</span><span class="chip">EKS</span><span class="chip">ElastiCache</span>
+            <span class="chip">Helm</span><span class="chip">GitHub Actions</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-head">
+            <div class="project-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                <line x1="7" y1="7" x2="7.01" y2="7" />
+              </svg>
+            </div>
+          </div>
+          <h3>ActiveBAS Platform</h3>
+          <p>Started on GKE/GCP, later migrated to AWS ECS Fargate — Laravel + Python apps containerized end-to-end, with Pulumi as the single source of truth across both clouds.</p>
+          <div class="chips">
+            <span class="chip">GCP → AWS</span><span class="chip">Pulumi</span><span class="chip">GKE</span>
+            <span class="chip">ECS Fargate</span><span class="chip">Docker</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-head">
+            <div class="project-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                <path d="M18 14h-8" />
+                <path d="M15 18h-5" />
+                <path d="M10 6h8v4h-8V6z" />
+              </svg>
+            </div>
+          </div>
+          <h3>GSFD</h3>
+          <p>Hybrid LAMP / Python stack with serverless components across Azure (ACI, Compute, MySQL DB) and AWS
+            (Fargate, ECS, ECR, Aurora).</p>
+          <div class="chips">
+            <span class="chip">LAMP</span><span class="chip">Azure ACI</span><span class="chip">AWS Fargate</span>
+            <span class="chip">Aurora</span><span class="chip">Python</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-head">
+            <div class="project-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+            </div>
+          </div>
+          <h3>Open Source Distribution</h3>
+          <p>Global open-source platform — resilient K8s/Helm deployments with Istio service mesh. Automated ephemeral
+            clusters via Terraform, cutting costs by 45% and latency by 30%.</p>
+          <div class="chips">
+            <span class="chip">Kubernetes</span><span class="chip">Helm</span><span class="chip">Istio</span>
+            <span class="chip">Terraform</span><span class="chip">Linux</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-head">
+            <div class="project-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 10v6M2 10l10-5 10 5-10-5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </div>
+          </div>
+          <h3>E-Learning Platform</h3>
+          <p>High-traffic AWS e-learning platform — tuned Nginx/PHP-FPM/MySQL stacks, dropping response times by 40%.
+            Automated resource scheduling and rightsizing to halve cloud costs.</p>
+          <div class="chips">
+            <span class="chip">AWS</span><span class="chip">Nginx / PHP</span><span class="chip">MySQL</span>
+            <span class="chip">Shell Scripting</span><span class="chip">Monitoring</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-head">
+            <div class="project-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="7.5 4.21 12 6.81 16.5 4.21" />
+                <polyline points="7.5 19.79 7.5 14.6 3 12" />
+                <polyline points="21 12 16.5 14.6 16.5 19.79" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+            </div>
+          </div>
+          <h3>SaaS Platform</h3>
+          <p>MERN-stack startup platform — serverless GCP architecture via Cloud Run and Terraform IaC. Optimized
+            multi-stage Docker builds, slashing CI times by 40% and costs by 60%.</p>
+          <div class="chips">
+            <span class="chip">GCP</span><span class="chip">Cloud Run</span><span class="chip">Terraform</span>
+            <span class="chip">Docker</span><span class="chip">MongoDB Atlas</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-head">
+            <div class="project-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+          </div>
+          <h3>Azure API Deployment</h3>
+          <p>Modernized legacy API into a serverless Azure Container Apps architecture. Implemented zero-downtime CI/CD via
+            GitHub Actions and enforced granular RBAC security. Scale-to-zero compute slashed hosting costs by 80% while
+            ensuring 99.9% availability.</p>
+          <div class="chips">
+            <span class="chip">Azure</span><span class="chip">Container Apps</span><span class="chip">GitHub Actions</span>
+            <span class="chip">Terraform</span><span class="chip">Node.js</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION & CERTS ============ -->
+  <section id="education">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">06. Background</div>
+        <h2 class="section-title">Education & certifications</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card reveal">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+            Education
+          </h3>
+          <div class="edu-item">
+            <div class="edu-degree">BS Computer Science (Honors)</div>
+            <div class="edu-school">University of Engineering &amp; Technology, Lahore</div>
+            <div class="edu-date">Graduated 2016</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-degree">F.Sc. Pre-Engineering</div>
+            <div class="edu-school">BISE, Faisalabad</div>
+            <div class="edu-date">2012</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-degree">Self-study & online</div>
+            <div class="edu-school">MIT OpenCourseWare (CS, Algorithms, Software Eng.), CompTIA Network+/Server+/Linux+,
+              Panaversity, DataCamp</div>
+          </div>
+        </div>
+
+        <div class="info-card reveal">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="7" />
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+            </svg>
+            Certifications & courses
+          </h3>
+          <div class="cert-grid">
+            <div class="cert-item">
+              <div class="cert-icon"
+                style="--bg-icon: url('https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/terraform/terraform-original.svg')">
+              </div>
+              HashiCorp Terraform Associate (003)
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon"
+                style="--bg-icon: url('https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg')">
+              </div>
+              AWS Cloud Practitioner Essentials
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon"
+                style="--bg-icon: url('https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg')">
+              </div>
+              AWS Security (Course)
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon"
+                style="--bg-icon: url('https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/terraform/terraform-original.svg')">
+              </div>
+              Advanced Terraform (LinkedIn Learning)
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon"
+                style="--bg-icon: url('https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg')">
+              </div>
+              GitOps Fundamentals
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon"
+                style="--bg-icon: url('https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-plain.svg')">
+              </div>
+              Kubernetes: Microservices
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon"
+                style="--bg-icon: url('https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-plain.svg')">
+              </div>
+              Kubernetes on AWS (EKS)
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon"
+                style="--bg-icon: url('https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-plain.svg')">
+              </div>
+              K8s Provisioning w/ Terraform &amp; kOps
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon"
+                style="--bg-icon: url('https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg')">
+              </div>
+              Securing Containers &amp; K8s Ecosystem
+            </div>
+            <div class="cert-item">
+              <div class="cert-icon"
+                style="--bg-icon: url('https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg')">
+              </div>
+              CNC — Cloud Native Computing (PIAIC)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ARCHITECTURES ============ -->
+  <section id="architectures">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">07. Diagrams</div>
+        <h2 class="section-title">Architectures I've shipped</h2>
+        <p class="section-sub">
+          A look under the hood of a few production platforms I've designed and run.
+          Each diagram shows the real shape of the stack — services, dataflow, GitOps loops,
+          and the supporting cast that keeps it reliable.
+        </p>
+      </div>
+
+      <!-- LEGEND -->
+      <div class="arch-legend reveal" aria-label="Diagram color legend">
+        <span class="li lg-compute"><span class="sw"></span>Compute</span>
+        <span class="li lg-data"><span class="sw"></span>Data</span>
+        <span class="li lg-network"><span class="sw"></span>Network</span>
+        <span class="li lg-observe"><span class="sw"></span>Observability</span>
+        <span class="li lg-security"><span class="sw"></span>Security</span>
+        <span class="li lg-cicd"><span class="sw"></span>CI / CD &amp; IaC</span>
+      </div>
+
+      <div class="arch-grid">
+
+        <!-- DIAGRAM 1: CredibleX GitOps on EKS -->
+        <div class="arch-card reveal">
+          <div class="arch-diagram" aria-label="CredibleX GitOps architecture on AWS EKS">
+            <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img">
+              <defs>
+                <marker id="arrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#34d399" />
+                </marker>
+                <marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#2a3a34" />
+                </marker>
+              </defs>
+              <text x="20" y="20" class="d-text-title">GITOPS · AWS EKS</text>
+
+              <!-- LEFT COLUMN -->
+              <rect x="20" y="36" width="140" height="42" rx="8" class="d-box" />
+              <text x="36" y="62" class="d-text">Developers</text>
+              <line x1="90" y1="78" x2="90" y2="100" class="d-line" marker-end="url(#arrowG)" />
+
+              <rect x="20" y="100" width="140" height="42" rx="8" class="d-box" />
+              <g aria-hidden="true"><rect x="31" y="115" width="18" height="12" rx="3" class="mb-neutral"/><text x="40" y="124" class="d-mark mf-neutral">GH</text></g>
+              <text x="56" y="126" class="d-text">GitHub repo</text>
+              <line x1="90" y1="142" x2="90" y2="164" class="d-line" marker-end="url(#arrowG)" />
+
+              <rect x="20" y="164" width="140" height="48" rx="8" class="l-cicd" />
+              <g aria-hidden="true"><rect x="31" y="176" width="18" height="12" rx="3" class="mb-cicd"/><text x="40" y="185" class="d-mark mf-cicd">GA</text></g>
+              <text x="56" y="186" class="d-text">GitHub Actions</text>
+              <text x="56" y="202" class="d-text-soft">build · test · push</text>
+
+              <!-- MIDDLE COLUMN -->
+              <line x1="160" y1="124" x2="190" y2="124" class="d-line" marker-end="url(#arrowG)" />
+              <rect x="190" y="100" width="120" height="42" rx="8" class="l-data" />
+              <g aria-hidden="true"><rect x="199" y="115" width="18" height="12" rx="3" class="mb-data"/><text x="208" y="124" class="d-mark mf-data">AW</text></g>
+              <text x="224" y="126" class="d-text">Amazon ECR</text>
+
+              <line x1="250" y1="142" x2="250" y2="164" class="d-line" marker-end="url(#arrowG)" />
+              <rect x="190" y="164" width="120" height="48" rx="8" class="l-cicd" />
+              <g aria-hidden="true"><rect x="199" y="176" width="18" height="12" rx="3" class="mb-cicd"/><text x="208" y="185" class="d-mark mf-cicd">AR</text></g>
+              <text x="224" y="186" class="d-text">ArgoCD</text>
+              <text x="224" y="202" class="d-text-soft">helm reconcile</text>
+
+              <!-- RIGHT — EKS CLUSTER -->
+              <rect x="335" y="36" width="245" height="220" rx="12" class="l-cluster" />
+              <g aria-hidden="true"><rect x="346" y="45" width="18" height="12" rx="3" class="mb-compute"/><text x="355" y="54" class="d-mark mf-compute">K8</text></g>
+              <text x="368" y="56" class="d-text-title">EKS CLUSTER</text>
+
+              <rect x="348" y="68" width="105" height="40" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="355" y="82" width="18" height="12" rx="3" class="mb-compute"/><text x="364" y="91" class="d-mark mf-compute">K8</text></g>
+              <text x="378" y="92" class="d-text">API pods</text>
+
+              <rect x="463" y="68" width="105" height="40" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="470" y="82" width="18" height="12" rx="3" class="mb-compute"/><text x="479" y="91" class="d-mark mf-compute">K8</text></g>
+              <text x="493" y="92" class="d-text">Workers</text>
+
+              <rect x="348" y="118" width="105" height="40" rx="6" class="l-data" />
+              <g aria-hidden="true"><rect x="355" y="132" width="18" height="12" rx="3" class="mb-data"/><text x="364" y="141" class="d-mark mf-data">AW</text></g>
+              <text x="378" y="142" class="d-text">RDS</text>
+
+              <rect x="463" y="118" width="105" height="40" rx="6" class="l-data" />
+              <g aria-hidden="true"><rect x="470" y="132" width="18" height="12" rx="3" class="mb-data"/><text x="479" y="141" class="d-mark mf-data">RE</text></g>
+              <text x="493" y="142" class="d-text">Cache</text>
+
+              <rect x="348" y="168" width="220" height="38" rx="6" class="l-observe" />
+              <g aria-hidden="true"><rect x="355" y="181" width="18" height="12" rx="3" class="mb-observe"/><text x="364" y="190" class="d-mark mf-observe">DD</text></g>
+              <text x="378" y="191" class="d-text">Datadog · Prometheus metrics</text>
+
+              <rect x="348" y="212" width="220" height="34" rx="6" class="d-box" />
+              <text x="358" y="233" class="d-text-soft">HPA · PDB · Pod Security Context</text>
+
+              <line x1="310" y1="188" x2="335" y2="148" class="d-line-flow" marker-end="url(#arrowA)" />
+
+              <!-- SECURITY STRIP -->
+              <rect x="20" y="276" width="560" height="32" rx="8" class="l-security" />
+              <text x="36" y="296" class="d-text">Security · GuardDuty · Inspector · Trivy · SonarQube</text>
+            </svg>
+          </div>
+          <div class="arch-body">
+            <div class="arch-tag">CredibleX · Fintech</div>
+            <h3>GitOps delivery on AWS EKS</h3>
+            <p>End-to-end ownership of the AWS + EKS platform. ArgoCD reconciles Helm releases from Git; Terraform manages every resource. Deploys went from hours to a 5-minute PR merge with 99.99% uptime.</p>
+            <div class="chips">
+              <span class="chip">EKS</span><span class="chip">ArgoCD</span><span class="chip">Terraform</span>
+              <span class="chip">Helm</span><span class="chip">Datadog</span>
+            </div>
+            <div class="arch-metrics">
+              <div class="arch-metric"><div class="v">95%</div><div class="k">faster deploys</div></div>
+              <div class="arch-metric"><div class="v">30%</div><div class="k">cost reduction</div></div>
+              <div class="arch-metric"><div class="v">99.99%</div><div class="k">uptime</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAGRAM 2: StorageChain microservices + MSK -->
+        <div class="arch-card reveal">
+          <div class="arch-diagram" aria-label="StorageChain microservices architecture with MSK event streaming">
+            <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img">
+              <defs>
+                <marker id="arrowA2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#34d399" />
+                </marker>
+                <marker id="arrowG2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#2a3a34" />
+                </marker>
+              </defs>
+              <text x="20" y="20" class="d-text-title">EVENT-DRIVEN MICROSERVICES · EKS</text>
+
+              <!-- Clients -> ALB -->
+              <rect x="20" y="40" width="110" height="44" rx="8" class="d-box" />
+              <text x="42" y="67" class="d-text">Clients</text>
+              <line x1="130" y1="62" x2="160" y2="62" class="d-line" marker-end="url(#arrowG2)" />
+              <rect x="160" y="40" width="110" height="44" rx="8" class="l-network" />
+              <g aria-hidden="true"><rect x="171" y="56" width="18" height="12" rx="3" class="mb-network"/><text x="180" y="65" class="d-mark mf-network">AW</text></g>
+              <text x="196" y="67" class="d-text">AWS ALB</text>
+
+              <!-- EKS cluster -->
+              <rect x="20" y="104" width="380" height="160" rx="12" class="l-cluster" />
+              <g aria-hidden="true"><rect x="30" y="114" width="18" height="12" rx="3" class="mb-compute"/><text x="39" y="123" class="d-mark mf-compute">K8</text></g>
+              <text x="52" y="124" class="d-text-title">EKS · NESTJS SERVICES</text>
+
+              <rect x="32" y="136" width="110" height="42" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="41" y="151" width="18" height="12" rx="3" class="mb-compute"/><text x="50" y="160" class="d-mark mf-compute">NJ</text></g>
+              <text x="64" y="161" class="d-text">api-gateway</text>
+              <rect x="148" y="136" width="110" height="42" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="157" y="151" width="18" height="12" rx="3" class="mb-compute"/><text x="166" y="160" class="d-mark mf-compute">NJ</text></g>
+              <text x="180" y="161" class="d-text">user-svc</text>
+              <rect x="264" y="136" width="125" height="42" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="273" y="151" width="18" height="12" rx="3" class="mb-compute"/><text x="282" y="160" class="d-mark mf-compute">NJ</text></g>
+              <text x="296" y="161" class="d-text">storage-svc</text>
+
+              <rect x="32" y="186" width="110" height="42" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="41" y="201" width="18" height="12" rx="3" class="mb-compute"/><text x="50" y="210" class="d-mark mf-compute">NJ</text></g>
+              <text x="64" y="211" class="d-text">billing-svc</text>
+              <rect x="148" y="186" width="110" height="42" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="157" y="201" width="18" height="12" rx="3" class="mb-compute"/><text x="166" y="210" class="d-mark mf-compute">NJ</text></g>
+              <text x="180" y="211" class="d-text">event-svc</text>
+              <rect x="264" y="186" width="125" height="42" rx="6" class="l-observe" />
+              <g aria-hidden="true"><rect x="273" y="201" width="18" height="12" rx="3" class="mb-observe"/><text x="282" y="210" class="d-mark mf-observe">PR</text></g>
+              <text x="296" y="211" class="d-text">Prom · FluentD</text>
+
+              <!-- ALB to api-gateway -->
+              <line x1="215" y1="84" x2="100" y2="135" class="d-line-flow" marker-end="url(#arrowA2)" />
+
+              <!-- MSK + data tier on right -->
+              <rect x="420" y="40" width="160" height="44" rx="8" class="l-data" />
+              <g aria-hidden="true"><rect x="431" y="56" width="18" height="12" rx="3" class="mb-data"/><text x="440" y="65" class="d-mark mf-data">KF</text></g>
+              <text x="456" y="67" class="d-text">Amazon MSK</text>
+
+              <rect x="420" y="104" width="160" height="44" rx="8" class="l-data" />
+              <g aria-hidden="true"><rect x="431" y="120" width="18" height="12" rx="3" class="mb-data"/><text x="440" y="129" class="d-mark mf-data">MG</text></g>
+              <text x="456" y="131" class="d-text">MongoDB Atlas</text>
+
+              <rect x="420" y="168" width="160" height="44" rx="8" class="l-data" />
+              <g aria-hidden="true"><rect x="431" y="184" width="18" height="12" rx="3" class="mb-data"/><text x="440" y="193" class="d-mark mf-data">AW</text></g>
+              <text x="456" y="195" class="d-text">S3 · object data</text>
+
+              <rect x="420" y="232" width="160" height="32" rx="8" class="l-observe" />
+              <g aria-hidden="true"><rect x="430" y="241" width="18" height="12" rx="3" class="mb-observe"/><text x="439" y="250" class="d-mark mf-observe">GR</text></g>
+              <text x="452" y="252" class="d-text-soft">Grafana dashboards</text>
+
+              <!-- service-bus arrows to MSK -->
+              <line x1="400" y1="157" x2="420" y2="62" class="d-line-accent" />
+              <line x1="400" y1="207" x2="420" y2="62" class="d-line-accent" />
+
+              <!-- FluxCD GitOps strip -->
+              <rect x="20" y="276" width="560" height="32" rx="8" class="l-cicd" />
+              <g aria-hidden="true"><rect x="35" y="286" width="18" height="12" rx="3" class="mb-cicd"/><text x="44" y="295" class="d-mark mf-cicd">FX</text></g>
+              <text x="60" y="296" class="d-text">FluxCD GitOps · GitLab CI · Helm + Kustomize</text>
+            </svg>
+          </div>
+          <div class="arch-body">
+            <div class="arch-tag">StorageChain · Blockchain</div>
+            <h3>Event-driven microservices on EKS</h3>
+            <p>NestJS services on EKS with MSK as the event backbone, MongoDB Atlas + S3 for state, and a Prometheus / Grafana / FluentD stack feeding dashboards. Continuous delivery via FluxCD.</p>
+            <div class="chips">
+              <span class="chip">EKS</span><span class="chip">MSK</span><span class="chip">FluxCD</span>
+              <span class="chip">MongoDB Atlas</span><span class="chip">Prometheus</span>
+            </div>
+            <div class="arch-metrics">
+              <div class="arch-metric"><div class="v">45%</div><div class="k">faster deploys</div></div>
+              <div class="arch-metric"><div class="v">25%</div><div class="k">cost reduction</div></div>
+              <div class="arch-metric"><div class="v">99.9%</div><div class="k">node uptime</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAGRAM 3: Prodata OpenRTB on Nomad/Consul -->
+        <div class="arch-card reveal">
+          <div class="arch-diagram" aria-label="Prodata OpenRTB high-throughput architecture on Nomad and Consul">
+            <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img">
+              <defs>
+                <marker id="arrowA3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#34d399" />
+                </marker>
+                <marker id="arrowG3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#2a3a34" />
+                </marker>
+              </defs>
+              <text x="20" y="20" class="d-text-title">HIGH-THROUGHPUT BIDDING · NOMAD/CONSUL</text>
+
+              <!-- Bidders -->
+              <rect x="20" y="40" width="120" height="44" rx="8" class="d-box" />
+              <text x="38" y="67" class="d-text">SSP/DSP bids</text>
+              <line x1="140" y1="62" x2="172" y2="62" class="d-line" marker-end="url(#arrowG3)" />
+
+              <!-- Nginx LB -->
+              <rect x="172" y="40" width="120" height="44" rx="8" class="l-network" />
+              <g aria-hidden="true"><rect x="183" y="56" width="18" height="12" rx="3" class="mb-network"/><text x="192" y="65" class="d-mark mf-network">NX</text></g>
+              <text x="208" y="67" class="d-text">Nginx LB</text>
+              <line x1="232" y1="84" x2="232" y2="108" class="d-line-flow" marker-end="url(#arrowA3)" />
+
+              <!-- EC2 ASG bid runtime -->
+              <rect x="20" y="108" width="380" height="120" rx="12" class="l-cluster" />
+              <g aria-hidden="true"><rect x="30" y="118" width="18" height="12" rx="3" class="mb-compute"/><text x="39" y="127" class="d-mark mf-compute">AW</text></g>
+              <text x="52" y="128" class="d-text-title">EC2 ASG · NOMAD CLUSTER</text>
+
+              <rect x="32" y="142" width="110" height="38" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="41" y="155" width="18" height="12" rx="3" class="mb-compute"/><text x="50" y="164" class="d-mark mf-compute">GO</text></g>
+              <text x="64" y="166" class="d-text">go-bidder</text>
+              <rect x="148" y="142" width="110" height="38" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="157" y="155" width="18" height="12" rx="3" class="mb-compute"/><text x="166" y="164" class="d-mark mf-compute">RU</text></g>
+              <text x="180" y="166" class="d-text">rust-pacer</text>
+              <rect x="264" y="142" width="125" height="38" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="273" y="155" width="18" height="12" rx="3" class="mb-compute"/><text x="282" y="164" class="d-mark mf-compute">GO</text></g>
+              <text x="296" y="166" class="d-text">analytics-svc</text>
+
+              <rect x="32" y="186" width="357" height="32" rx="6" class="l-network" />
+              <g aria-hidden="true"><rect x="41" y="196" width="18" height="12" rx="3" class="mb-network"/><text x="50" y="205" class="d-mark mf-network">CS</text></g>
+              <text x="64" y="206" class="d-text">Consul service mesh · health · KV</text>
+
+              <!-- Packer + Terraform pipeline (right side) -->
+              <rect x="420" y="40" width="160" height="44" rx="8" class="l-cicd" />
+              <g aria-hidden="true"><rect x="431" y="56" width="18" height="12" rx="3" class="mb-cicd"/><text x="440" y="65" class="d-mark mf-cicd">PK</text></g>
+              <text x="456" y="67" class="d-text">Packer AMI</text>
+              <line x1="500" y1="84" x2="500" y2="108" class="d-line" marker-end="url(#arrowG3)" />
+
+              <rect x="420" y="108" width="160" height="44" rx="8" class="l-cicd" />
+              <g aria-hidden="true"><rect x="431" y="124" width="18" height="12" rx="3" class="mb-cicd"/><text x="440" y="133" class="d-mark mf-cicd">TF</text></g>
+              <text x="456" y="135" class="d-text">Terraform · ASG</text>
+              <line x1="500" y1="152" x2="500" y2="176" class="d-line" marker-end="url(#arrowG3)" />
+
+              <rect x="420" y="176" width="160" height="44" rx="8" class="l-observe" />
+              <g aria-hidden="true"><rect x="431" y="192" width="18" height="12" rx="3" class="mb-observe"/><text x="440" y="201" class="d-mark mf-observe">AW</text></g>
+              <text x="456" y="203" class="d-text">CloudWatch</text>
+
+              <rect x="420" y="232" width="160" height="32" rx="8" class="l-observe" />
+              <text x="436" y="252" class="d-text-soft">RTB latency &lt; 100ms (p99)</text>
+
+              <!-- Data plane strip -->
+              <rect x="20" y="276" width="560" height="32" rx="8" class="l-data" />
+              <g aria-hidden="true"><rect x="35" y="286" width="18" height="12" rx="3" class="mb-data"/><text x="44" y="295" class="d-mark mf-data">RE</text></g>
+              <text x="60" y="296" class="d-text">Redis · Kafka · S3 cold storage</text>
+            </svg>
+          </div>
+          <div class="arch-body">
+            <div class="arch-tag">Prodata · AdTech</div>
+            <h3>OpenRTB on Nomad &amp; Consul</h3>
+            <p>Go and Rust microservices for real-time bidding — packaged into Packer AMIs and rolled out by Terraform into auto-scaling EC2. Nomad schedules, Consul meshes, Nginx terminates. Built for sub-100ms bid latency.</p>
+            <div class="chips">
+              <span class="chip">Nomad</span><span class="chip">Consul</span><span class="chip">Packer</span>
+              <span class="chip">Go</span><span class="chip">Rust</span>
+            </div>
+            <div class="arch-metrics">
+              <div class="arch-metric"><div class="v">&lt;100ms</div><div class="k">bid latency p99</div></div>
+              <div class="arch-metric"><div class="v">Multi-AZ</div><div class="k">HA ASG</div></div>
+              <div class="arch-metric"><div class="v">99.9%</div><div class="k">uptime</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIAGRAM 4: ActiveBAS — GCP → AWS migration -->
+        <div class="arch-card reveal">
+          <div class="arch-diagram" aria-label="ActiveBAS platform migration from GKE on GCP to ECS on AWS, managed with Pulumi">
+            <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img">
+              <defs>
+                <marker id="arrowA4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#34d399" />
+                </marker>
+                <marker id="arrowG4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#2a3a34" />
+                </marker>
+                <marker id="arrowM4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#34d399" />
+                </marker>
+              </defs>
+              <text x="20" y="20" class="d-text-title">PLATFORM MIGRATION · GCP → AWS</text>
+
+              <!-- Top: Git + Actions + Pulumi (drives both phases) -->
+              <rect x="20" y="36" width="120" height="40" rx="8" class="d-box" />
+              <g aria-hidden="true"><rect x="31" y="50" width="18" height="12" rx="3" class="mb-neutral"/><text x="40" y="59" class="d-mark mf-neutral">GH</text></g>
+              <text x="56" y="61" class="d-text">GitHub</text>
+              <line x1="140" y1="56" x2="170" y2="56" class="d-line" marker-end="url(#arrowG4)" />
+
+              <rect x="170" y="36" width="150" height="40" rx="8" class="l-cicd" />
+              <g aria-hidden="true"><rect x="181" y="50" width="18" height="12" rx="3" class="mb-cicd"/><text x="190" y="59" class="d-mark mf-cicd">GA</text></g>
+              <text x="206" y="61" class="d-text">GitHub Actions</text>
+              <line x1="320" y1="56" x2="350" y2="56" class="d-line" marker-end="url(#arrowG4)" />
+
+              <rect x="350" y="36" width="130" height="40" rx="8" class="l-cicd" />
+              <g aria-hidden="true"><rect x="361" y="50" width="18" height="12" rx="3" class="mb-cicd"/><text x="370" y="59" class="d-mark mf-cicd">PU</text></g>
+              <text x="386" y="61" class="d-text">Pulumi (IaC)</text>
+              <text x="490" y="61" class="d-text-soft">drives both</text>
+
+              <!-- Pulumi fan-out (dashed) to each phase header -->
+              <line x1="415" y1="76" x2="140" y2="98" class="d-line-accent" />
+              <line x1="415" y1="76" x2="460" y2="98" class="d-line-accent" />
+
+              <!-- PHASE 1 (GCP - initial) -->
+              <rect x="20" y="96" width="250" height="160" rx="12" class="l-cluster" />
+              <g aria-hidden="true"><rect x="30" y="106" width="20" height="12" rx="3" class="mb-network"/><text x="40" y="115" class="d-mark mf-network">P1</text></g>
+              <text x="55" y="116" class="d-text-title">PHASE 1 · GCP (INITIAL)</text>
+
+              <rect x="30" y="128" width="115" height="44" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="39" y="143" width="18" height="12" rx="3" class="mb-compute"/><text x="48" y="152" class="d-mark mf-compute">K8</text></g>
+              <text x="62" y="154" class="d-text">GKE · HPA</text>
+
+              <rect x="151" y="128" width="115" height="44" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="160" y="143" width="18" height="12" rx="3" class="mb-compute"/><text x="169" y="152" class="d-mark mf-compute">LV</text></g>
+              <text x="183" y="154" class="d-text">Laravel pods</text>
+
+              <rect x="30" y="180" width="115" height="44" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="39" y="195" width="18" height="12" rx="3" class="mb-compute"/><text x="48" y="204" class="d-mark mf-compute">PY</text></g>
+              <text x="62" y="206" class="d-text">Python jobs</text>
+
+              <rect x="151" y="180" width="115" height="44" rx="6" class="l-data" />
+              <g aria-hidden="true"><rect x="160" y="195" width="18" height="12" rx="3" class="mb-data"/><text x="169" y="204" class="d-mark mf-data">GC</text></g>
+              <text x="183" y="206" class="d-text">Cloud SQL</text>
+
+              <text x="30" y="244" class="d-text-soft">Dockerized · GKE-managed</text>
+
+              <!-- MIGRATION arrow between phases -->
+              <text x="297" y="160" class="d-text-title" text-anchor="middle">MIGRATED</text>
+              <line x1="275" y1="176" x2="325" y2="176" class="d-line-flow" stroke-width="3" marker-end="url(#arrowM4)" />
+              <text x="297" y="200" class="d-text-soft" text-anchor="middle">lift &amp; shift</text>
+              <text x="297" y="215" class="d-text-soft" text-anchor="middle">via Pulumi</text>
+
+              <!-- PHASE 2 (AWS - current) -->
+              <rect x="330" y="96" width="250" height="160" rx="12" class="l-cluster" />
+              <g aria-hidden="true"><rect x="340" y="106" width="20" height="12" rx="3" class="mb-data"/><text x="350" y="115" class="d-mark mf-data">P2</text></g>
+              <text x="365" y="116" class="d-text-title">PHASE 2 · AWS (CURRENT)</text>
+
+              <rect x="340" y="128" width="115" height="44" rx="6" class="l-compute" />
+              <g aria-hidden="true"><rect x="349" y="143" width="18" height="12" rx="3" class="mb-compute"/><text x="358" y="152" class="d-mark mf-compute">AW</text></g>
+              <text x="372" y="154" class="d-text">ECS Fargate</text>
+
+              <rect x="461" y="128" width="115" height="44" rx="6" class="l-cicd" />
+              <g aria-hidden="true"><rect x="470" y="143" width="18" height="12" rx="3" class="mb-cicd"/><text x="479" y="152" class="d-mark mf-cicd">AW</text></g>
+              <text x="493" y="154" class="d-text">ECR</text>
+
+              <rect x="340" y="180" width="115" height="44" rx="6" class="l-data" />
+              <g aria-hidden="true"><rect x="349" y="195" width="18" height="12" rx="3" class="mb-data"/><text x="358" y="204" class="d-mark mf-data">MY</text></g>
+              <text x="372" y="206" class="d-text">RDS MySQL</text>
+
+              <rect x="461" y="180" width="115" height="44" rx="6" class="l-data" />
+              <g aria-hidden="true"><rect x="470" y="195" width="18" height="12" rx="3" class="mb-data"/><text x="479" y="204" class="d-mark mf-data">AW</text></g>
+              <text x="493" y="206" class="d-text">S3 storage</text>
+
+              <text x="340" y="244" class="d-text-soft">Containerized · ECS-managed</text>
+
+              <!-- Bottom strip -->
+              <rect x="20" y="276" width="560" height="32" rx="8" class="l-cicd" />
+              <text x="36" y="296" class="d-text">Re-containerized workloads · CronJobs preserved · CI/CD continuity through GitHub Actions</text>
+            </svg>
+          </div>
+          <div class="arch-body">
+            <div class="arch-tag">ActiveBAS · Cloud Migration</div>
+            <h3>Platform migration: GKE → AWS ECS</h3>
+            <p>Started on GCP with Laravel + Python workloads running on GKE with HPA and Cloud SQL. The whole platform was later lifted and shifted to AWS, landing on ECS Fargate with RDS MySQL and S3. Pulumi was the single source of truth across both phases, so the CI/CD pipeline and CronJobs carried over with minimal rewrite.</p>
+            <div class="chips">
+              <span class="chip">GCP → AWS</span><span class="chip">Pulumi</span><span class="chip">GKE</span>
+              <span class="chip">ECS Fargate</span><span class="chip">GitHub Actions</span>
+            </div>
+            <div class="arch-metrics">
+              <div class="arch-metric"><div class="v">40%</div><div class="k">faster deploys</div></div>
+              <div class="arch-metric"><div class="v">30%</div><div class="k">cost reduction</div></div>
+              <div class="arch-metric"><div class="v">99.9%</div><div class="k">migration uptime</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrap reveal">
+        <div class="section-label">08. Let's connect</div>
+        <h2 class="contact-title">Let's build something reliable.</h2>
+        <p class="contact-text">
+          Looking for a senior DevOps / Platform / SRE engineer to own your cloud,
+          shorten release cycles, and bring down your AWS bill? I'm open to full-time
+          and contract roles — remote or Lahore-based. The best way to reach me is
+          email; usually a reply within 24 hours.
+        </p>
+
+        <div class="contact-grid">
+          <a href="mailto:mbilalayyoob@gmail.com" class="contact-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <span class="label">Email</span>
+            <span class="value">mbilalayyoob@gmail.com</span>
+          </a>
+          <a href="tel:+923136880267" class="contact-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.71 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.71A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span class="label">Phone</span>
+            <span class="value">+92 313 688 0267</span>
+          </a>
+          <a href="https://www.linkedin.com/in/bilal-ayyoob" target="_blank" rel="noopener" class="contact-card">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.21 0 22.22 0h.01z" />
+            </svg>
+            <span class="label">LinkedIn</span>
+            <span class="value">Muhammad Bilal</span>
+          </a>
+          <a href="https://github.com/muhammadbilalayyoob" target="_blank" rel="noopener" class="contact-card">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.18-1.18 3.18-1.18.63 1.6.23 2.78.11 3.07.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.08.79 2.18v3.23c0 .31.21.68.8.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z" />
+            </svg>
+            <span class="label">GitHub</span>
+            <span class="value">@muhammadbilalayyoob</span>
+          </a>
+          <a href="https://medium.com/@mbilalayyoob" target="_blank" rel="noopener" class="contact-card"
+            style="grid-column: 1 / -1;">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42c1.87 0 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
+            </svg>
+            <span class="label">Medium</span>
+            <span class="value">@mbilalayyoob</span>
+          </a>
+        </div>
+
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="mailto:mbilalayyoob@gmail.com" class="btn btn-primary">
+            Say hello
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+          <!-- ========================================== -->
+          <!-- INSERT YOUR TOPTAL REFERRAL LINK IN href   -->
+          <!-- ========================================== -->
+          <a href="https://www.toptal.com/developers/resume/muhammad-bilal9#zVOlxp" target="_blank" rel="noopener"
+            class="btn btn-ghost" style="border-color: #3863d9; color: #3863d9; background: rgba(56, 99, 217, 0.05);">
+            Hire me on Toptal
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <p>Designed &amp; built by <span class="mono">Muhammad Bilal</span> · © <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for active links
+    const sections = document.querySelectorAll('header, section');
+    const navLinksArray = document.querySelectorAll('.nav-links a');
+    const dotLinks = document.querySelectorAll('.dot-nav a');
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.3
+    };
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinksArray.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${id}`) link.classList.add('active');
+          });
+          dotLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${id}`) link.classList.add('active');
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(sec => navObserver.observe(sec));
+
+    // Sticky nav style on scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 16);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile menu
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+    // Reveal-on-scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
